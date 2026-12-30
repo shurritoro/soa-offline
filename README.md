@@ -8,6 +8,12 @@ This is a non-commercial fan project built from the last Japanese version of the
 
 It is unofficial and is not affiliated with Square Enix or tri-Ace. It is still being tested.
 
+## Screenshots
+
+| Home | Story | Characters | Profiles |
+| :---: | :---: | :---: | :---: |
+| ![Home screen with a character talking in English](release/screenshots/home.jpg) | ![Story scene in English](release/screenshots/story.jpg) | ![Character selection screen](release/screenshots/characters.jpg) | ![Character profile in English](release/screenshots/profile.jpg) |
+
 ## What you get
 
 - The whole story in English: Episodes 1, 2 and 3
