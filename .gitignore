@@ -1,0 +1,9 @@
+# Game files and builds never go in the repository itself
+*.apk
+*.apk.*
+*.keystore
+*.jks
+*.so
+*.bin
+*.sqlite3
+__pycache__/
