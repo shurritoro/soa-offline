@@ -22,10 +22,16 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
     private static final String MANIFEST = "https://raw.githubusercontent.com/shurritoro/soa-offline/main/data/latest.json";
     private static final String GAME = "com.square_enix.android_googleplay.StarOceanj.SOAActivity";
 
+    /** Oldest data this app version can use. */
+    private static final int MIN_REVISION = 2;
+    /** With data installed, never keep the player waiting longer than this for the update check. */
+    private static final long MAX_WAIT_MS = 10000;
+
     private DataUpdater updater;
     private TextView status, detail;
     private ProgressBar bar;
-    private Button button;
+    private Button button, playButton;
+    private int checkNumber;
     private volatile boolean closed;
     private long lastUi;
 
@@ -67,12 +73,19 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
         detail.setPadding(0, 8 * d, 0, 24 * d);
         button = new Button(this);
         button.setVisibility(View.INVISIBLE);
+        playButton = new Button(this);
+        playButton.setText("Play without updating");
+        playButton.setVisibility(View.INVISIBLE);
+        playButton.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View w) { startGame(); }
+        });
         v.addView(title);
         v.addView(sub);
         v.addView(status);
         v.addView(bar, new LinearLayout.LayoutParams(-1, -2));
         v.addView(detail);
         v.addView(button);
+        v.addView(playButton);
         setContentView(v);
     }
 
@@ -88,7 +101,8 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
         status.setText("Checking for updates...");
         detail.setText("");
         bar.setVisibility(View.INVISIBLE);
-        button.setVisibility(View.INVISIBLE);
+        hideButtons();
+        final int number = ++checkNumber;
         new Thread() {
             @Override public void run() {
                 DataUpdater.Manifest m = null;
@@ -97,16 +111,44 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
                 } catch (Exception e) {
                     // no internet, or nothing published yet
                 }
-                if (m == null) m = updater.localManifest();
+                if (m != null && m.revision < MIN_REVISION) m = null;
+                if (m == null) {
+                    m = updater.localManifest();
+                    // hand-copied files only count when they are newer than what is installed
+                    if (m != null && (m.revision < MIN_REVISION
+                            || (canPlay() && m.revision <= updater.installedRevision()))) m = null;
+                }
                 final DataUpdater.Manifest found = m;
-                ui(new Runnable() { public void run() { decide(found); } });
+                ui(new Runnable() { public void run() {
+                    if (number != checkNumber) return;   // the game was already started
+                    checkNumber++;
+                    decide(found);
+                } });
             }
         }.start();
+        if (canPlay()) {
+            status.postDelayed(new Runnable() { public void run() {
+                if (!closed && number == checkNumber) {
+                    checkNumber++;
+                    startGame();
+                }
+            } }, MAX_WAIT_MS);
+        }
+    }
+
+    /** A complete set of data is installed, so the game works without internet. */
+    private boolean canPlay() {
+        return updater.isReady() && updater.installedRevision() >= MIN_REVISION;
+    }
+
+    private void hideButtons() {
+        button.setVisibility(View.INVISIBLE);
+        playButton.setVisibility(View.INVISIBLE);
     }
 
     private void decide(final DataUpdater.Manifest m) {
         if (m == null) {
-            if (updater.isReady()) startGame();
+            if (canPlay()) startGame();
             else ask("The game data has to be downloaded once. Connect to the internet and try again.", "Try again",
                     new Runnable() { public void run() { check(); } });
             return;
@@ -129,7 +171,7 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
                             finish();
                         }
                     });
-            if (!must || updater.isReady()) {
+            if (!must || canPlay()) {
                 a.setNegativeButton("Later", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface x, int w) { if (must) startGame(); else data(m); }
                 });
@@ -147,19 +189,19 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
             return;
         }
         long n = updater.bytesToDownload(need);
-        final Runnable go = new Runnable() { public void run() { install(need); } };
+        final Runnable go = new Runnable() { public void run() { install(need, m.revision); } };
         if (n < (30L << 20)) go.run();
         else ask("Game data to download: " + mb(n) + ".\nWi-Fi is recommended. If it stops, open the app again and it continues.",
                 "Download", go);
     }
 
-    private void install(final List<DataUpdater.Pack> need) {
-        button.setVisibility(View.INVISIBLE);
+    private void install(final List<DataUpdater.Pack> need, final int revision) {
+        hideButtons();
         bar.setVisibility(View.VISIBLE);
         new Thread() {
             @Override public void run() {
                 try {
-                    updater.install(need, StartActivity.this);
+                    updater.install(need, revision, StartActivity.this);
                     ui(new Runnable() { public void run() { startGame(); } });
                 } catch (final Exception e) {
                     ui(new Runnable() { public void run() {
@@ -190,6 +232,7 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
         detail.setText("");
         button.setText(label);
         button.setVisibility(View.VISIBLE);
+        playButton.setVisibility(canPlay() ? View.VISIBLE : View.INVISIBLE);
         button.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { action.run(); }
         });

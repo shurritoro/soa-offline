@@ -87,6 +87,7 @@ public final class DataUpdater {
 
     public Manifest fetchManifest(String url) throws IOException, JSONException {
         HttpURLConnection c = open(url, 0);
+        c.setReadTimeout(8000);
         try {
             if (c.getResponseCode() != 200) throw new IOException("HTTP " + c.getResponseCode());
             return parse(readText(c.getInputStream()));
@@ -133,13 +134,18 @@ public final class DataUpdater {
     /** True when a complete set of data is installed, so the game can start without internet. */
     public boolean isReady() { return state().optBoolean("ready", false); }
 
-    /** Packs to install, in order. An overlay is applied again whenever a pack before it is replaced. */
+    /** The data revision that was installed last. */
+    public int installedRevision() { return state().optInt("revision", 0); }
+
+    /** Packs to install, in order. Overlays are applied again when a base pack before them is replaced. */
     public List<Pack> needed(Manifest m) {
         JSONObject s = state();
         List<Pack> out = new ArrayList<Pack>();
+        boolean baseReplaced = false;
         for (Pack p : m.packs) {
             boolean same = p.sha256.equals(s.optString("pack:" + p.id));
-            if (!same || (p.overlay && !out.isEmpty())) out.add(p);
+            if (!same || (p.overlay && baseReplaced)) out.add(p);
+            if (!same && !p.overlay) baseReplaced = true;
         }
         return out;
     }
@@ -163,7 +169,7 @@ public final class DataUpdater {
     private File partFile(Pack p) { return new File(root, "downloads/" + p.id + ".zip"); }
 
     /** Downloads and checks everything first; the installed data is only touched after that. */
-    public void install(List<Pack> packs, Listener l) throws IOException, JSONException {
+    public void install(List<Pack> packs, int revision, Listener l) throws IOException, JSONException {
         List<File> zips = new ArrayList<File>();
         long unpack = 0;
         for (Pack p : packs) unpack += p.unpackedSize;
@@ -195,6 +201,7 @@ public final class DataUpdater {
             zips.get(i).delete();
         }
         s.put("ready", true);
+        s.put("revision", revision);
         save(s);
     }
 
