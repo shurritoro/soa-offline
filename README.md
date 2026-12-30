@@ -25,24 +25,27 @@ It is unofficial and is not affiliated with Square Enix or tri-Ace. It is still 
 
 ## Install
 
-1. If you have the original Star Ocean: Anamnesis installed, uninstall it first. This deletes its save. Android can't install this one over it.
-2. Download the APK from the [releases page](https://github.com/shurritoro/soa-offline/releases/latest) and open it. Android will ask you to allow installing from your browser.
-3. Open the app with an internet connection. The first time it downloads about **1.7 GB**. Keep about **5 GB** free.
-4. After that you can play offline.
+1. Download the APK from the [releases page](https://github.com/shurritoro/soa-offline/releases/latest) and open it. Android will ask you to allow installing from your browser.
+2. Open the app with an internet connection. The first time it downloads about **1.7 GB**. Keep about **5 GB** free.
+3. After that you can play offline.
+
+It installs as its own app, so you can keep the official Star Ocean: Anamnesis next to it. It has its own save.
+
+If you used v0.1.0, this is a new app: it downloads the data again and starts a new save. After that you can uninstall v0.1.0.
 
 You need a 64-bit ARM phone or an emulator that supports it. So far it has only been tested on MuMu Player (Android 12), so reports from real phones are very welcome.
 
 ## Updates
 
-When you open the app online, it checks this repository and downloads only what changed. Without internet it just starts the game.
+When you open the app online, it checks this repository and downloads only what changed. Text and menu fixes don't need a new APK. Without internet it just starts the game.
 
-If there is a new APK, install it over the old one. **Uninstalling deletes your save.**
+Sometimes there is a new APK too. In that case install it over the old one. **Uninstalling deletes your save.**
 
 ## Is it safe?
 
 Check it yourself:
 
-- [app/](app/) has the source of the downloader and [engine/](engine/) has the change that makes the game read its data from a folder. The rest of the app is the original game with translated text and images and small changes to unlock characters.
+- [app/](app/) has the source of the downloader and [engine/](engine/) has the changes that make the game read its data from a folder and load faster. The rest of the app is the original game with translated text and images and small changes to unlock characters and let five silent ones speak on the home screen.
 - The downloader only connects to GitHub over HTTPS, checks the SHA-256 of every download, and only writes to the app's own folder. The game itself is the original, with the permissions it always had.
 - Each release lists the SHA-256 of its APK, so you can confirm that your copy is the original.
 
