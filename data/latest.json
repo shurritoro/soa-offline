@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "revision": 1,
+  "minAppVersionCode": 3080100,
+  "app": {
+    "versionCode": 3080100,
+    "versionName": "0.1.0",
+    "page": "https://github.com/shurritoro/soa-offline/releases/latest"
+  },
+  "packs": [
+    {
+      "id": "soa-data",
+      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.1.0/soa-data.zip",
+      "size": 857438249,
+      "unpackedSize": 856323967,
+      "sha256": "be1223dc520424b4b9cad140d31b1795dbecfc8e26876ca1ac690be6115e1c8f",
+      "strip": "assets/",
+      "overlay": false
+    },
+    {
+      "id": "soa-sound",
+      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.1.0/soa-sound.zip",
+      "size": 862921441,
+      "unpackedSize": 862720924,
+      "sha256": "54d8b8f04c6d94c1c21b44a98fa82d4d2271a7e43ce86b09d5c89a50b36534cd",
+      "strip": "assets/",
+      "overlay": false
+    },
+    {
+      "id": "soa-english",
+      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.1.0/soa-english.zip",
+      "size": 4947265,
+      "unpackedSize": 6687240,
+      "sha256": "2d9795b22830ea3b838f3e1edaf07109c8ed149133e0760b25f42f77c8b53d91",
+      "strip": "",
+      "overlay": true
+    }
+  ]
+}
