@@ -21,7 +21,7 @@ It is unofficial and is not affiliated with Square Enix or tri-Ace. It is still 
 - All 280 characters unlocked
 - Music, sound effects and voices
 
-**There are no battles.** The final offline version of the game didn't include them.
+**There are no battles.** The final offline version of the game didn't include them. If you still have the game data from version 3.7.0, please [contact me](https://github.com/shurritoro/soa-offline/issues).
 
 ## Install
 
