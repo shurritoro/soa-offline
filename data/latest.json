@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 5,
+  "revision": 6,
   "minAppVersionCode": 3080210,
   "app": {
     "versionCode": 3080210,
@@ -28,19 +28,19 @@
     },
     {
       "id": "soa-english",
-      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.2.1/patch5-english.zip",
-      "size": 11408022,
-      "unpackedSize": 13768187,
-      "sha256": "473b29054f77cbeb28e64f6785f58d8bc2da22313fa6236f636b7b28dda050fc",
+      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.2.1/patch6-english.zip",
+      "size": 11408568,
+      "unpackedSize": 13769787,
+      "sha256": "dcc1b0c2561d3f6ab7be54545c6225a82c1de73ba8cc689c6a2e54b8c53d6c18",
       "strip": "",
       "overlay": true
     },
     {
       "id": "soa-text",
-      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.2.1/patch5-text.zip",
+      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.2.1/patch6-text.zip",
       "size": 33251380,
       "unpackedSize": 33241104,
-      "sha256": "bd9f231a98381c55babf922abd8842f3ebc195931ff3cf6de157702560b1d3f8",
+      "sha256": "59a55d31e689b8b919afe3e55fec7b1aee4b3a69978614f112f70613e0473e1c",
       "strip": "",
       "overlay": true
     }
