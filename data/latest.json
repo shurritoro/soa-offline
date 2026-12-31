@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "revision": 3,
-  "minAppVersionCode": 3080204,
+  "revision": 4,
+  "minAppVersionCode": 3080210,
   "app": {
-    "versionCode": 3080204,
-    "versionName": "0.2.0",
+    "versionCode": 3080210,
+    "versionName": "0.2.1",
     "page": "https://github.com/shurritoro/soa-offline/releases/latest"
   },
   "packs": [
@@ -28,10 +28,10 @@
     },
     {
       "id": "soa-english",
-      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.2.0/soa-english.zip",
-      "size": 10837387,
-      "unpackedSize": 12597836,
-      "sha256": "1a1a68fe285aba562cf68878895bff3f6b0a95286f4d1e572d830737117a96aa",
+      "url": "https://github.com/shurritoro/soa-offline/releases/download/v0.2.1/soa-english.zip",
+      "size": 11407660,
+      "unpackedSize": 13767551,
+      "sha256": "79b2c05e4ca4671204f0e4937c86b88c6c9769f075f2fb17b1ae7895895039cf",
       "strip": "",
       "overlay": true
     },

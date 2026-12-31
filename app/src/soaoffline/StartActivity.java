@@ -23,7 +23,7 @@ public final class StartActivity extends Activity implements DataUpdater.Listene
     private static final String GAME = "com.square_enix.android_googleplay.StarOceanj.SOAActivity";
 
     /** Oldest data this app version can use. */
-    private static final int MIN_REVISION = 2;
+    private static final int MIN_REVISION = 4;
     /** With data installed, never keep the player waiting longer than this for the update check. */
     private static final long MAX_WAIT_MS = 10000;
 

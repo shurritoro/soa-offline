@@ -271,6 +271,7 @@ public final class DataUpdater {
                 if (!f.getCanonicalPath().startsWith(base)) throw new IOException("Bad path in " + p.id);
                 File d = f.getParentFile();
                 if (!d.isDirectory() && !d.mkdirs()) throw new IOException("Could not create " + d);
+                if (f.exists() && !f.canWrite()) f.delete();   // copied in by hand, so it belongs to someone else
                 FileOutputStream o = new FileOutputStream(f);
                 try {
                     int r;
